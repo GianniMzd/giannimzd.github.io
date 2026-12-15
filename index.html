@@ -226,13 +226,12 @@
       width: 150px;
       height: auto;
       display: block;
+      transition: filter 0.25s ease;
     }
 
-    /* Pitt's navy wordmark disappears on a dark background, so give it a light chip */
+    /* Pitt's navy wordmark disappears on a dark background, so lighten it instead of using a white chip */
     [data-theme="dark"] .pitt-logo {
-      background: #fff;
-      padding: 6px 10px;
-      border-radius: 6px;
+      filter: invert(1) hue-rotate(180deg);
     }
 
     .header-photo-placeholder {
