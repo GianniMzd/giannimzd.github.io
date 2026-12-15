@@ -213,6 +213,28 @@
       transition: color 0.25s ease;
     }
 
+    /* Photo + University of Pittsburgh logo stacked in the right column */
+    .header-side {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .pitt-logo {
+      width: 150px;
+      height: auto;
+      display: block;
+    }
+
+    /* Pitt's navy wordmark disappears on a dark background, so give it a light chip */
+    [data-theme="dark"] .pitt-logo {
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
     .header-photo-placeholder {
       flex-shrink: 0;
       width: 160px;
@@ -454,6 +476,14 @@
         height: 110px;
       }
 
+      .header-side {
+        align-items: flex-start;
+      }
+
+      .pitt-logo {
+        width: 130px;
+      }
+
       .paper {
         grid-template-columns: 1fr;
       }
@@ -477,8 +507,6 @@
       <li><a href="#about" class="active">about</a></li>
       <li><a href="#events">events</a></li>
       <li><a href="#projects">projects</a></li>
-      <li><a href="#entrepreneurship">entrepreneurship</a></li>
-      <li><a href="#cv">curriculum vitae</a></li>
     </ul>
 
   </aside>
@@ -508,10 +536,16 @@
         <div class="header">
           <div class="header-text">
             <h1>Gianni Mazaud</h1>
+
             <p>
-              I am a student in <strong>Market Finance & Risk Management</strong> at the <a
-                href="https://www.pantheonsorbonne.fr/" target="_blank" class="uni-link">University
-                Panthéon-Sorbonne</a>.
+              I am a graduate student in <strong>Management</strong> at the
+              <a href="https://www.business.pitt.edu" target="_blank" class="uni-link">Katz Graduate School of Business</a>
+              at the University of Pittsburgh.
+            </p>
+
+            <p>
+              Before that I completed the first year of a MS in <strong>Market Finance</strong> at the
+              <a href="https://www.pantheonsorbonne.fr/" target="_blank" class="uni-link">University Panthéon-Sorbonne</a>.
             </p>
             <p style="margin-top:0.6rem;">
               I hold a Bachelor's degree in <strong>Applied Mathematics</strong> from <a
@@ -519,9 +553,7 @@
               social sciences and economics.
             </p>
             <p style="margin-top:0.6rem;">
-              Beyond my academic journey, I have a long-standing passion for aviation since I am child. I first earned my
-               Initiaion Aviation Certificate and later obtained my Light Aircraft Pilot Licence (LAPL). Since then, I have logged around
-              110 flight hours, mainly flying Piper and Cessna.
+              Passionate about aviation since childhood, I hold a Light Aircraft Pilot Licence (LAPL) and have logged around 110 flight hours, mainly on Piper and Cessna aircraft.
             </p>
             <div class="links">
               <a href="https://www.linkedin.com/in/gianni-mazaud-685587321/" target="_blank">LinkedIn</a>
@@ -529,34 +561,15 @@
               <a href="mailto:gianni.mazaud@icloud.com">gianni.mazaud@icloud.com</a>
             </div>
           </div>
-          <div class="header-photo-placeholder" style="background:none;overflow:hidden;padding:0;"><img
-              src="IMG_5870.jpg" alt="Gianni Mazaud"
-              style="width:130%;height:130%;object-fit:cover;object-position:center 55%;margin-left:-15%;margin-top:-8%;" />
-          </div>
-        </div>
-      </section>
-
-                  <section class="section" id="entrepreneurship">
-        <div class="section-title">entrepreneurship</div>
-        <div class="paper-list">
-
-          <div class="paper">
-            <div class="paper-thumb-placeholder">🛩️</div>
-            <div>
-              <div class="paper-venue">Aviation Tech · 2026</div>
-              <div class="paper-title">
-                <a href="Alti-view.html">AltiView — Building a Modern VFR Flight Preparation Tool</a>
-              </div>
-              <div class="paper-authors">
-                Co-building a web application designed to help VFR pilots prepare flights faster, more easily, and with greater safety. Click to read the overview on the product vision, architecture, and current roadmap ahead of release.
-              </div>
+          <div class="header-side">
+            <div class="header-photo-placeholder" style="background:none;overflow:hidden;padding:0;"><img
+                src="IMG_5870.jpg" alt="Gianni Mazaud"
+                style="width:130%;height:130%;object-fit:cover;object-position:center 55%;margin-left:-15%;margin-top:-8%;" />
             </div>
+            <img class="pitt-logo" src="pitt-logo.png" alt="University of Pittsburgh logo" />
           </div>
-
         </div>
       </section>
-
-
 
       <section class="section" id="events">
         <div class="section-title">events</div>
@@ -602,7 +615,20 @@
         <div class="section-title">selected projects</div>
         <div class="paper-list">
 
-        <div class="paper">
+          <div class="paper">
+            <div class="paper-thumb-placeholder">🛩️</div>
+            <div>
+              <div class="paper-venue">Aviation Tech · 2026</div>
+              <div class="paper-title">
+                <a href="Alti-view.html">AltiView — Building a Modern VFR Flight Preparation Tool</a>
+              </div>
+              <div class="paper-authors">
+                Co-building a web application designed to help VFR pilots prepare flights faster, more easily, and with greater safety. Click to read the overview on the product vision, architecture, and current roadmap ahead of release.
+              </div>
+            </div>
+          </div>
+
+          <div class="paper">
             <div class="paper-thumb-placeholder">📊</div>
             <div>
               <div class="paper-venue">Risk Management · 2026</div>
@@ -660,7 +686,6 @@
             </div>
           </div>
 
-
           <div class="paper">
             <div class="paper-thumb-placeholder">✈️</div>
             <div>
@@ -715,21 +740,6 @@
         </div>
       </section>
 --->
-
-      <section class="section" id="cv">
-        <div class="section-title">curriculum vitae</div>
-        <p style="color: var(--news-text); margin-bottom: 1rem; max-width: 600px;">
-          I am currently seeking internship opportunities for a gap year to enhance my professional experience.
-          Building upon my academic background, I possess a strong foundation in economics, statistical modeling, risk management, 
-          accounting (especially IFRS) as well as a complete knowledge of financial instruments and corporate finance.
-        </p>
-        <div class="links" style="margin-top: 0;">
-          <a href="Gianni_Mazaud_CV.pdf" target="_blank"
-            style="display: inline-flex; align-items: center; gap: 0.3rem;">
-            📄 Download CV (PDF)
-          </a>
-        </div>
-      </section>
 
       <footer>Last updated August 2026 · Built with AI 🤖</footer>
 
