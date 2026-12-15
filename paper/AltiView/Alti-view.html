@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AltiView — Modernizing VFR Flight Preparation | Gianni Mazaud</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg: #faf9f7;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+      --accent: #1a3a5c;
+      --accent-light: #e8f0f8;
+      --accent-soft: rgba(26, 58, 92, 0.07);
+      --link: #1a3a5c;
+      --border: #e0ddd8;
+      --tag-bg: #f0f4f8;
+      --toggle-bg: #e8f0f8;
+      --toggle-color: #1a3a5c;
+      --news-text: #333333;
+      --dot-color: rgba(26, 58, 92, 0.10);
+      --card-bg: #ffffff;
+      --status-bg: #ecfdf5;
+      --status-color: #065f46;
+      --status-border: #a7f3d0;
+      --shot-border: #d4cfc7;
+      --shot-bg: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --text: #e8e4dc;
+      --muted: #7a7a8a;
+      --accent: #7eaacc;
+      --accent-light: #1a2535;
+      --accent-soft: rgba(126, 170, 204, 0.10);
+      --link: #8ab8d8;
+      --border: #2a2d36;
+      --tag-bg: #1a1d26;
+      --toggle-bg: #1a2535;
+      --toggle-color: #8ab8d8;
+      --news-text: #c8c4bc;
+      --dot-color: rgba(126, 170, 204, 0.12);
+      --card-bg: #151821;
+      --status-bg: #064e3b;
+      --status-color: #6ee7b7;
+      --status-border: #047857;
+      --shot-border: #2e3444;
+      --shot-bg: #0b0d13;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-attachment: fixed;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200px;
+      height: 100vh;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 0.8rem 0 0;
+      z-index: 50;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      align-items: flex-end;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar-nav li {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .sidebar-nav li a {
+      display: block;
+      text-align: right;
+      text-decoration: none;
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.35rem 0.65rem;
+      border-radius: 5px;
+      transition: color 0.15s, background 0.15s, transform 0.15s;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+
+    .sidebar-nav li a:hover {
+      color: var(--text);
+      background: var(--accent-light);
+      transform: translateX(-2px);
+    }
+
+    .sidebar-nav li a.active {
+      color: var(--accent);
+      background: var(--accent-light);
+      font-weight: 700;
+    }
+
+    .main {
+      margin-left: 200px;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 3.5rem 3rem 5rem;
+    }
+
+    .main-inner {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.5rem;
+      background: var(--toggle-bg);
+      color: var(--toggle-color);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      z-index: 100;
+      letter-spacing: 0.02em;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+
+    .theme-toggle svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .breadcrumb a {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .breadcrumb a:hover {
+      border-bottom-color: var(--link);
+    }
+
+    .project-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .project-tag {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      background: var(--status-bg);
+      color: var(--status-color);
+      border: 1px solid var(--status-border);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .project-header h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+
+    .project-lead {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--news-text);
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+
+    .section {
+      padding-top: 2.5rem;
+    }
+
+    .section-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: lowercase;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.2rem;
+      transition: border-color 0.25s;
+    }
+
+    p {
+      color: var(--news-text);
+      text-align: justify;
+      margin-bottom: 1.1rem;
+    }
+
+    /* Screenshots & Mockup Framing */
+    .screenshot-frame {
+      border: 1px solid var(--shot-border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--shot-bg);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin: 1.8rem 0 2.2rem;
+      transition: border-color 0.25s, background-color 0.25s, transform 0.2s;
+    }
+
+    .screenshot-frame:hover {
+      border-color: var(--accent);
+    }
+
+    .screenshot-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .screenshot-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      opacity: 0.45;
+    }
+
+    .screenshot-bar-title {
+      margin-left: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .screenshot-frame img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Theme-aware image switching */
+    .screenshot-frame img.theme-img-light {
+      display: block;
+    }
+
+    .screenshot-frame img.theme-img-dark {
+      display: none;
+    }
+
+    [data-theme="dark"] .screenshot-frame img.theme-img-light {
+      display: none;
+    }
+
+    [data-theme="dark"] .screenshot-frame img.theme-img-dark {
+      display: block;
+    }
+
+    .screenshot-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: -1.4rem;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 1rem 1.25rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.6rem 0;
+    }
+
+    .callout p {
+      margin-bottom: 0;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      margin-top: 4.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    footer a {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0.8rem 1.2rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        align-items: center;
+        justify-content: flex-start;
+        width: auto;
+      }
+
+      .sidebar-nav li {
+        width: auto;
+      }
+
+      .sidebar-nav li a {
+        font-size: 1.05rem;
+        padding: 0.25rem 0.55rem;
+        text-align: left;
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 2rem 1.2rem 4rem;
+      }
+
+      body {
+        flex-direction: column;
+      }
+
+      .project-header h1 {
+        font-size: 2.5rem;
+      }
+
+      .theme-toggle {
+        top: 0.8rem;
+        right: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <ul class="sidebar-nav">
+      <li><a href="giannimzd.github.io">← home</a></li>
+      <li><a href="#overview" class="active">overview</a></li>
+      <li><a href="#problem">the friction</a></li>
+      <li><a href="#interface">interface</a></li>
+      <li><a href="#dashboard">dashboard</a></li>
+    </ul>
+  </aside>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+    <svg id="iconMoon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+    <svg id="iconSun" viewBox="0 0 24 24" style="display:none">
+      <circle cx="12" cy="12" r="5" />
+      <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <span id="toggleLabel">dark</span>
+  </button>
+
+  <main class="main">
+    <div class="main-inner">
+
+      <!-- Breadcrumb navigation -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Gianni Mazaud</a>
+        <span>/</span>
+        <span>AltiView</span>
+      </nav>
+
+      <header class="project-header" id="overview">
+        <div class="project-tag">
+          <span>Aviation Tech · Web Application</span>
+        </div>
+        <h1>AltiView — Modernizing VFR Flight Preparation</h1>
+        <p>
+          I have been a light aircraft pilot for around five years, holding a Light Aircraft Pilot Licence (LAPL) with ~110 flight hours logged mostly in Piper and Cessna aircraft across Southern France and Corsica. Together with a close friend, we started building <strong>altiview.eu</strong> to rethink how general aviation pilots prepare, review, and brief their flights.
+        </p>
+
+        <!-- Hero Screenshot (Pilot Dashboard) -->
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <span class="screenshot-dot"></span>
+            <span class="screenshot-dot"></span>
+            <span class="screenshot-dot"></span>
+            <span class="screenshot-bar-title">alti-view.github.io — Pilot Dashboard</span>
+          </div>
+          <img class="theme-img-light" src="light-dashboard.jpeg" alt="AltiView Pilot Dashboard in light mode showing recent flights, friends' flights, and aircraft activity" />
+          <img class="theme-img-dark" src="dark-dashboard.jpeg" alt="AltiView Pilot Dashboard in dark mode showing recent flights, friends' flights, and aircraft activity" />
+        </div>
+        <div class="screenshot-caption">AltiView's pilot dashboard: recent GPS & logbook flights, friends' activity, and aircraft overview.</div>
+      </header>
+
+      <section class="section" id="problem">
+        <p>
+          Preparing a VFR flight today remains surprisingly fragmented. Before stepping inside the cockpit, a pilot must synthesize operational data from several sources: aeronautical maps, METAR & TAF (weather), NOTAM bulletins, VAC charts, fuel calculations, and weight & balance spreadsheets.
+        </p>
+        <p>
+          This issue leads to wasted time on repetitive tasks and, worse, increases the risk of missing something important (as I did sometimes, oops).
+        </p>
+        <p>
+            <strong>Core Idea:</strong> Centralize all required information to prepare a flight easily and safer, from flight planning to go/no-go checklists, going through weather review, flight information, aircraft performance...etc But also having the possibility to share flights, aircraft models, and flights. A GPS feature is available to pursue the prepared flights.
+        </p>
+        <p>
+          There is also a sort of social media part. Users can add friends and create groups and publish their flights.
+        </p>
+      </section>
+
+      <!-- Interface Screenshots Section -->
+      <section class="section" id="interface">
+        <p>
+          Here is an early look inside the web application, built to be optimal readability in flight and pre-flight planning environments:
+        </p>
+
+        <!-- Screenshot 1: Interactive Tactical VFR Map -->
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <span class="screenshot-dot"></span>
+            <span class="screenshot-dot"></span>
+            <span class="screenshot-dot"></span>
+            <span class="screenshot-bar-title">AltiView — Chart & Airspace</span>
+          </div>
+          <img class="theme-img-light" src="light-map.jpeg" alt="AltiView Interactive VFR Aeronautical Map in light mode displaying controlled airspaces, VFR reporting points, and flight route" />
+          <img class="theme-img-dark" src="dark-map.jpeg" alt="AltiView Interactive VFR Aeronautical Map in dark mode displaying controlled airspaces, VFR reporting points, and flight route" />
+        </div>
+        <div class="screenshot-caption">Interactive airspace management: VFR reporting gates, en-route airspace penetrations, and route tracking.</div>
+
+        <!-- Screenshot 2: Flight Briefing & METAR/TAF -->
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <span class="screenshot-dot"></span>
+            <span class="screenshot-dot"></span>
+            <span class="screenshot-dot"></span>
+            <span class="screenshot-bar-title">AltiView — Flight Briefing & Weather</span>
+          </div>
+          <img class="theme-img-light" src="light-pdf.jpeg" alt="AltiView Flight Briefing in light mode with departure/arrival runway data and METAR/TAF weather bulletins" />
+          <img class="theme-img-dark" src="dark-pdf.jpeg" alt="AltiView Flight Briefing in dark mode with departure/arrival runway data and METAR/TAF weather bulletins" />
+        </div>
+        <div class="screenshot-caption">Flight Briefing: Runway & airfield summary alongside live METAR & TAF weather reports and nearby airfields.</div>
+      </section>
+
+      <!-- Dashboard & Community Section -->
+      <section class="section" id="dashboard">
+        <p>
+          Beyond flight preparation, we also built a dashboard that turns AltiView into a place where pilots can connect. The dashboard is also designed to support Aeroclub life, bringing members of a club together around the same tool so that preparing a flight and staying in touch with fellow pilots happen in one place.
+        </p>
+      </section>
+
+      <section class="section">
+        <p>
+          The final objective is to get a generated flight file to use either in PDF or to be printed, with all information required (weather, navlog, NOTAMs, briefing, checklists...) and get rid of other useless and non-intuitive files.
+        </p>
+      </section>
+
+      <footer>
+        <div>
+          <span>AltiView · 2026</span>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const html = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const iconMoon = document.getElementById('iconMoon');
+      const iconSun = document.getElementById('iconSun');
+      const label = document.getElementById('toggleLabel');
+
+      // Check persistent theme preference
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('theme');
+      } catch (e) {}
+
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initial = savedTheme || (prefersDark ? 'dark' : 'light');
+
+      function applyTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          iconMoon.style.display = 'none';
+          iconSun.style.display = 'block';
+          label.textContent = 'light';
+        } else {
+          iconMoon.style.display = 'block';
+          iconSun.style.display = 'none';
+          label.textContent = 'dark';
+        }
+      }
+
+      applyTheme(initial);
+
+      btn.addEventListener('click', () => {
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+
+      // Active sidebar section tracking
+      const navLinks = document.querySelectorAll('.sidebar-nav a[href^="#"]');
+      const sections = document.querySelectorAll('.project-header, .section');
+
+      function onScroll() {
+        let current = '';
+        const scrollPosition = window.scrollY + 140;
+
+        sections.forEach(sec => {
+          if (sec.id && scrollPosition >= sec.offsetTop) {
+            current = sec.id;
+          }
+        });
+
+        navLinks.forEach(a => {
+          const target = a.getAttribute('href').replace('#', '');
+          a.classList.toggle('active', target === current);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    });
+  </script>
+
+</body>
+
+</html>
